@@ -5,7 +5,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Business Analytics Portfolio</title>
+    <title>Alessandro Boccanfuso — Portfolio</title>
 
     <style>
       /* ============================================================
@@ -42,13 +42,10 @@
         height: 140px;
         border-radius: 50%;
         background: #ddd;
-        border: 2px dashed #aaa;
+        border: 2px solid #2c3e50;
         margin: 0 auto 16px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: #888;
-        font-size: 13px;
+        display: block;
+        object-fit: cover;
       }
 
       header h1 {
@@ -59,6 +56,29 @@
         font-size: 16px;
         color: #555;
       } /* EXPERIENCES */
+
+      /* ---------- LINKS (LinkedIn / GitHub) ---------- */
+      .links {
+        margin-top: 12px;
+        display: flex;
+        justify-content: center;
+        gap: 16px;
+      }
+
+      .links a {
+        color: #2c3e50;
+        font-size: 14px;
+        font-weight: bold;
+        text-decoration: none;
+        border: 1px solid #2c3e50;
+        padding: 6px 14px;
+        border-radius: 4px;
+      }
+
+      .links a:hover {
+        background: #2c3e50;
+        color: #fff;
+      }
 
       /* ---------- TABS ---------- */
       .tabs {
@@ -136,10 +156,24 @@
         color: #555;
       }
 
+      .card-text a {
+        display: inline-block;
+        margin-top: 8px;
+        font-size: 13px;
+        color: #2c3e50;
+        font-weight: bold;
+      }
+
       /* ---------- MOBILE: stack cards vertically ---------- */
       @media (max-width: 640px) {
         .cards {
           grid-template-columns: 1fr;
+        }
+
+        .links {
+          flex-direction: column;
+          align-items: center;
+          gap: 8px;
         }
       }
     </style>
@@ -151,11 +185,25 @@
          HEADER: photo, name, experiences
          ============================================================ -->
       <header>
-        <!-- Replace this div with <img src="your-photo.jpg" class="photo"> -->
-        <div class="photo">Photo</div>
+        <img src="profile.jpg" alt="Alessandro Boccanfuso" class="photo" />
 
         <h1>Alessandro Boccanfuso</h1>
-        <p>Business Analyst · SQL · Python · Tableau</p>
+        <p>Registered Dietitian → Data Analyst · Python · SQL · Tableau</p>
+
+        <div class="links">
+          <a
+            href="https://www.linkedin.com/in/alessandro-boccanfuso-rd123"
+            target="_blank"
+            rel="noopener noreferrer"
+            >LinkedIn</a
+          >
+          <a
+            href="https://github.com/AlessandroBoccanfuso"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GitHub</a
+          >
+        </div>
       </header>
 
       <!-- ============================================================
@@ -182,30 +230,46 @@
       <!-- ---------- TAB 2: PROJECTS ---------- -->
       <div id="projects" class="tab-content">
         <div class="cards">
-          <!-- CARD 1 -->
+          <!-- CARD 1: real project -->
           <div class="card">
             <div class="card-photo">Project Image</div>
             <div class="card-text">
-              <h3>Project Title</h3>
-              <p>Short description of what you did and the tools you used.</p>
+              <h3>Full Stack Web Development Bootcamp</h3>
+              <p>
+                Practice exercises and solutions from The Complete Web
+                Development Bootcamp (Angela Yu) — HTML, CSS, and JavaScript
+                fundamentals.
+              </p>
+              <a
+                href="https://github.com/AlessandroBoccanfuso/web-development-bootcamp"
+                target="_blank"
+                rel="noopener noreferrer"
+                >View on GitHub →</a
+              >
             </div>
           </div>
 
-          <!-- CARD 2 -->
+          <!-- CARD 2: placeholder -->
           <div class="card">
-            <div class="card-photo">Project Image</div>
+            <div class="card-photo">Coming Soon</div>
             <div class="card-text">
-              <h3>Project Title</h3>
-              <p>Short description of what you did and the tools you used.</p>
+              <h3>More projects coming soon</h3>
+              <p>
+                New analytics projects are on the way as I progress through
+                my Master's program.
+              </p>
             </div>
           </div>
 
-          <!-- CARD 3 -->
+          <!-- CARD 3: placeholder -->
           <div class="card">
-            <div class="card-photo">Project Image</div>
+            <div class="card-photo">Coming Soon</div>
             <div class="card-text">
-              <h3>Project Title</h3>
-              <p>Short description of what you did and the tools you used.</p>
+              <h3>More projects coming soon</h3>
+              <p>
+                New analytics projects are on the way as I progress through
+                my Master's program.
+              </p>
             </div>
           </div>
         </div>
