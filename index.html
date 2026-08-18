@@ -9,8 +9,17 @@
 
     <style>
       /* ============================================================
-       BASIC STYLES — students can tweak colors/fonts here
+       PALETTE — Atlantic/Mediterranean ocean theme
        ============================================================ */
+      :root {
+        --deep-ocean: #145c5a;
+        --ocean: #237c78;
+        --coral: #e07a5f;
+        --sand: #f6f1e8;
+        --charcoal: #263238;
+        --white: #ffffff;
+      }
+
       * {
         box-sizing: border-box;
         margin: 0;
@@ -18,108 +27,150 @@
       }
 
       body {
-        font-family: Arial, Helvetica, sans-serif;
-        color: #222;
-        background: #f7f7f7;
-        line-height: 1.5;
+        font-family: -apple-system, "Segoe UI", Arial, Helvetica, sans-serif;
+        color: var(--charcoal);
+        background: var(--sand);
+        line-height: 1.6;
       }
 
       .container {
-        max-width: 900px;
+        max-width: 800px;
         margin: 0 auto;
-        padding: 40px 20px;
+        padding: 48px 20px 80px;
       }
 
-      /* ---------- HEADER (photo + name + subheading) ---------- */
+      section {
+        margin-bottom: 48px;
+      }
+
+      /* ---------- HEADER ---------- */
       header {
         text-align: center;
-        margin-bottom: 30px;
+        margin-bottom: 56px;
       }
 
-      /* Empty space for photo — replace with your own <img> if you like */
       .photo {
-        width: 140px;
-        height: 140px;
+        width: 150px;
+        height: 150px;
         border-radius: 50%;
         background: #ddd;
-        border: 2px solid #2c3e50;
-        margin: 0 auto 16px;
+        border: 3px solid var(--ocean);
+        margin: 0 auto 18px;
         display: block;
         object-fit: cover;
         object-position: 50% 20%;
       }
 
       header h1 {
-        font-size: 28px;
+        font-size: 30px;
+        color: var(--deep-ocean);
         margin-bottom: 6px;
-      } /* NAME */
-      header p {
-        font-size: 16px;
-        color: #555;
-      } /* EXPERIENCES */
+      }
 
-      /* ---------- LINKS (LinkedIn / GitHub) ---------- */
+      header p.tagline {
+        font-size: 16px;
+        color: var(--ocean);
+        font-weight: 600;
+        letter-spacing: 0.3px;
+      }
+
       .links {
-        margin-top: 12px;
+        margin-top: 16px;
         display: flex;
         justify-content: center;
-        gap: 16px;
+        gap: 14px;
       }
 
       .links a {
-        color: #2c3e50;
+        color: var(--ocean);
         font-size: 14px;
         font-weight: bold;
         text-decoration: none;
-        border: 1px solid #2c3e50;
-        padding: 6px 14px;
-        border-radius: 4px;
+        border: 1.5px solid var(--ocean);
+        padding: 7px 16px;
+        border-radius: 20px;
+        transition: background 0.15s, color 0.15s;
       }
 
       .links a:hover {
-        background: #2c3e50;
-        color: #fff;
+        background: var(--ocean);
+        color: var(--white);
       }
 
-      /* ---------- TABS ---------- */
-      .tabs {
-        display: flex;
-        justify-content: center;
-        gap: 10px;
-        margin-bottom: 24px;
+      /* ---------- SECTION HEADINGS ---------- */
+      h2.section-title {
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        color: var(--coral);
+        font-weight: 700;
+        margin-bottom: 16px;
+        border-bottom: 2px solid var(--coral);
+        padding-bottom: 8px;
       }
 
-      .tab-button {
-        padding: 10px 22px;
-        border: 1px solid #ccc;
-        background: #fff;
-        cursor: pointer;
-        font-size: 15px;
-        border-radius: 4px;
-      }
-
-      .tab-button.active {
-        background: #2c3e50;
-        color: #fff;
-        border-color: #2c3e50;
-      }
-
-      /* ---------- TAB CONTENT ---------- */
-      .tab-content {
-        display: none;
-      }
-      .tab-content.active {
-        display: block;
-      }
-
+      /* ---------- ABOUT ---------- */
       .panel {
-        background: #fff;
-        border: 1px solid #eee;
-        border-radius: 6px;
-        padding: 24px;
+        background: var(--white);
+        border-radius: 10px;
+        padding: 26px;
+        box-shadow: 0 1px 3px rgba(20, 92, 90, 0.08);
       }
 
-      /* ---------- PROJECT CARDS (1 x 3 grid) ---------- */
+      .panel p {
+        margin-bottom: 14px;
+      }
+      .panel p:last-child {
+        margin-bottom: 0;
+      }
+
+      /* ---------- EXPERIENCE TIMELINE ---------- */
+      .timeline {
+        position: relative;
+        padding-left: 28px;
+        border-left: 3px solid var(--ocean);
+      }
+
+      .timeline-item {
+        position: relative;
+        margin-bottom: 26px;
+      }
+      .timeline-item:last-child {
+        margin-bottom: 0;
+      }
+
+      .timeline-item::before {
+        content: "";
+        position: absolute;
+        left: -35px;
+        top: 4px;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: var(--coral);
+        border: 2px solid var(--sand);
+      }
+
+      .timeline-date {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--deep-ocean);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .timeline-item h3 {
+        font-size: 16px;
+        color: var(--charcoal);
+        margin: 3px 0 4px;
+      }
+
+      .timeline-item p {
+        font-size: 14px;
+        color: #555;
+      }
+
+      /* ---------- PROJECT CARDS ---------- */
       .cards {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
@@ -127,54 +178,64 @@
       }
 
       .card {
-        border: 1px solid #eee;
-        border-radius: 6px;
+        border-radius: 10px;
         overflow: hidden;
-        background: #fff;
+        background: var(--white);
+        box-shadow: 0 1px 3px rgba(20, 92, 90, 0.08);
       }
 
-      /* Empty space for project photo */
       .card-photo {
-        height: 120px;
-        background: #ddd;
-        border-bottom: 1px dashed #aaa;
+        height: 110px;
+        background: var(--deep-ocean);
         display: flex;
         align-items: center;
         justify-content: center;
-        color: #888;
+        color: var(--sand);
         font-size: 12px;
       }
 
+      .card-photo.placeholder {
+        background: #cfd8dc;
+        color: #78909c;
+      }
+
       .card-text {
-        padding: 14px;
+        padding: 16px;
       }
       .card-text h3 {
-        font-size: 16px;
+        font-size: 15px;
         margin-bottom: 6px;
+        color: var(--deep-ocean);
       }
       .card-text p {
-        font-size: 14px;
+        font-size: 13px;
         color: #555;
       }
 
       .card-text a {
         display: inline-block;
-        margin-top: 8px;
+        margin-top: 10px;
         font-size: 13px;
-        color: #2c3e50;
+        color: var(--coral);
         font-weight: bold;
+        text-decoration: none;
+      }
+      .card-text a:hover {
+        text-decoration: underline;
       }
 
-      /* ---------- MOBILE: stack cards vertically ---------- */
+      /* ---------- MOBILE ---------- */
       @media (max-width: 640px) {
         .cards {
           grid-template-columns: 1fr;
         }
 
         .links {
-          flex-direction: column;
-          align-items: center;
-          gap: 8px;
+          flex-wrap: wrap;
+        }
+
+        .container {
+          padding: 32px 16px 60px;
         }
       }
     </style>
@@ -183,13 +244,13 @@
   <body>
     <div class="container">
       <!-- ============================================================
-         HEADER: photo, name, experiences
+         HEADER
          ============================================================ -->
       <header>
         <img src="profile.jpg" alt="Alessandro Boccanfuso" class="photo" />
 
         <h1>Alessandro Boccanfuso</h1>
-        <p>Registered Dietitian → Data Analyst · Python · SQL · Tableau</p>
+        <p class="tagline">Registered Dietitian → Analytics · Python · SQL · Tableau</p>
 
         <div class="links">
           <a
@@ -208,32 +269,101 @@
       </header>
 
       <!-- ============================================================
-         TABS
+         ABOUT (summary + career goals)
          ============================================================ -->
-      <div class="tabs">
-        <button class="tab-button active" onclick="showTab('about')">
-          About Me
-        </button>
-        <button class="tab-button" onclick="showTab('projects')">
-          Projects
-        </button>
-      </div>
-
-      <!-- ---------- TAB 1: ABOUT ME ---------- -->
-      <div id="about" class="tab-content active">
+      <section id="about">
+        <h2 class="section-title">About Me</h2>
         <div class="panel">
           <p>
-            I'm a dietitian turned data analyst, currently completing my Master's in Management Analytics at McGill. My clinical background taught me how to translate complex information into clear, actionable guidance — a skill I'm now applying to data, coding, and business analytics. I'm looking for opportunities where I can bring that same rigor and communication strength to analytics and decision-making roles.
+            I'm a Registered Dietitian turned data analyst, currently
+            completing my Master of Management in Analytics at McGill. Over
+            five years in clinical nutrition, healthcare, and private
+            practice taught me how to translate complex information into
+            clear, actionable guidance for patients, teams, and
+            organizations under real constraints.
           </p>
         </div>
-      </div>
+      </section>
 
-      <!-- ---------- TAB 2: PROJECTS ---------- -->
-      <div id="projects" class="tab-content">
+      <!-- ============================================================
+         CAREER GOALS
+         ============================================================ -->
+      <section id="career-goals">
+        <h2 class="section-title">Career Goals</h2>
+        <div class="panel">
+          <p>
+            I'm building on that foundation with statistics, Python, SQL, and
+            data analysis — looking for opportunities where I can bring the
+            same rigor, communication strength, and people-centered
+            problem-solving to analytics, business, and decision-making
+            roles.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============================================================
+         EXPERIENCE TIMELINE
+         ============================================================ -->
+      <section id="experience">
+        <h2 class="section-title">Experience</h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-date">2020</div>
+            <h3>🎓 Bachelor's Degree in Dietetics</h3>
+            <p>McGill University</p>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-date">2021</div>
+            <h3>🏥 Clinical Dietitian</h3>
+            <p>
+              Long-term care · Rehabilitation · Home care · Palliative care ·
+              Hospital care
+            </p>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-date">2023 – 2026</div>
+            <h3>🩺 Clinical &amp; Private Practice Experience</h3>
+            <p>
+              Geriatrics · Dysphagia · Mental health · Urgent care · Hospital
+              care · Intensive care · Remote/private practice
+            </p>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-date">2025</div>
+            <h3>💻 Started Learning to Code</h3>
+            <p>
+              Began an online full-stack web development course, taking the
+              first concrete steps toward a transition into tech and
+              analytics.
+            </p>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-date">2025</div>
+            <h3>🍽️ Food &amp; Product Consulting</h3>
+            <p>Product development and food-related projects</p>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-date">2026</div>
+            <h3>📊 Master of Management in Analytics</h3>
+            <p>McGill University</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+         PROJECTS
+         ============================================================ -->
+      <section id="projects">
+        <h2 class="section-title">Projects</h2>
         <div class="cards">
           <!-- CARD 1: real project -->
           <div class="card">
-            <div class="card-photo">Project Image</div>
+            <div class="card-photo">Project</div>
             <div class="card-text">
               <h3>Full Stack Web Development Bootcamp</h3>
               <p>
@@ -252,7 +382,7 @@
 
           <!-- CARD 2: placeholder -->
           <div class="card">
-            <div class="card-photo">Coming Soon</div>
+            <div class="card-photo placeholder">Coming Soon</div>
             <div class="card-text">
               <h3>More projects coming soon</h3>
               <p>
@@ -264,7 +394,7 @@
 
           <!-- CARD 3: placeholder -->
           <div class="card">
-            <div class="card-photo">Coming Soon</div>
+            <div class="card-photo placeholder">Coming Soon</div>
             <div class="card-text">
               <h3>More projects coming soon</h3>
               <p>
@@ -274,26 +404,7 @@
             </div>
           </div>
         </div>
-      </div>
+      </section>
     </div>
-
-    <!-- ============================================================
-       SIMPLE TAB SWITCHING SCRIPT
-       ============================================================ -->
-    <script>
-      function showTab(id) {
-        // hide all tab contents
-        document.querySelectorAll(".tab-content").forEach(function (el) {
-          el.classList.remove("active");
-        });
-        // remove active state from all buttons
-        document.querySelectorAll(".tab-button").forEach(function (btn) {
-          btn.classList.remove("active");
-        });
-        // show the selected tab + highlight the clicked button
-        document.getElementById(id).classList.add("active");
-        event.target.classList.add("active");
-      }
-    </script>
   </body>
 </html>
